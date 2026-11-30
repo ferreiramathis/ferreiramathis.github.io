@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathis Jacome Ferreira — Portfolio</title>
+<meta name="description" content="Portfolio de Mathis Jacome Ferreira, étudiant en ingénierie industrielle aux Arts et Métiers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb; --text:#222; --mute:#5f6670; --line:#dde3ea; --accent:#1f4e79; --tint:#e9eff6;
+  --forge:#1f4e79; --forge2:#1f4e79; --dark:#2e3440;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:20px}
+body{background:var(--bg);color:var(--text);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+img,video{max-width:100%;display:block}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html[data-lang="fr"] [lang="en"],html[data-lang="en"] [lang="fr"]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h2{font-size:28px;font-weight:700;margin-bottom:4px}
+h3{font-size:24px;font-weight:700;line-height:1.25}
+h4{font-size:16px;font-weight:700;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+h4:first-child{margin-top:0}
+.mono{color:var(--mute);font-size:15px}
+
+/* nav */
+.nav{border-bottom:1px solid var(--line);background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-weight:700;text-decoration:none;color:var(--text)}
+.links{display:flex;gap:22px}
+.links a{text-decoration:none;color:var(--mute);font-size:15px}
+.links a:hover{color:var(--text)}
+.lang button{font-size:14px;padding:2px 6px;color:var(--mute)}
+.lang button[aria-pressed="true"]{color:var(--text);font-weight:700;text-decoration:underline}
+.progress{display:none}
+@media (max-width:760px){.links{display:none}}
+
+/* intro */
+.hero{padding:44px 0 32px;border-bottom:1px solid var(--line);background:var(--tint)}
+#stage,#competences{background:var(--tint)}
+.nav{background:#fff!important}
+.hero .tag{color:var(--mute);font-size:15px;margin-bottom:8px}
+.dot{display:none}
+h1{font-size:40px;font-weight:700;line-height:1.15}
+h1 span::before{content:" "}
+.hero p.lead{max-width:760px;margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}
+.btn{font-size:16px;color:var(--accent);text-decoration:underline}
+.btn.primary{font-weight:600}
+.specs{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:22px;font-size:15px;color:var(--mute)}
+.specs .lab::after{content:" : "}
+.specs b{font-weight:600;color:var(--text)}
+
+/* sections */
+section.block{padding:40px 0;border-bottom:1px solid var(--line)}
+.shead{margin-bottom:18px}
+.shead p{color:var(--mute);max-width:640px}
+
+/* onglets projets */
+.ptabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.ptab{text-align:left;border:1px solid var(--line);background:#fff;padding:10px 12px;display:grid;gap:2px;transition:border-color .15s,background .15s}
+.ptab:hover{border-color:#bdb8ad}
+.ptab .num{font-size:13px;color:var(--mute)}
+.ptab .nm{font-weight:700;font-size:15.5px;line-height:1.25}
+.ptab .st{font-size:13px;color:var(--mute)}
+.ptab[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.ptab[aria-selected="true"] .num,.ptab[aria-selected="true"] .st{color:#d6e2ee}
+@media (max-width:860px){.ptabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* projet */
+.proj[hidden]{display:none}
+.phead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:18px}
+.phead p{margin-top:8px}
+.meta{font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px}
+.pill{font-style:normal;font-weight:600;color:var(--accent)}
+.pill::after{content:" ·";color:var(--mute);font-weight:400}
+.aka{font-weight:400;font-size:.72em;color:var(--mute)}
+@media (max-width:860px){.phead{grid-template-columns:1fr}}
+
+/* bande d'images : toujours affichées en entier */
+.strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.strip figure{margin:0;height:230px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);overflow:hidden;position:relative}
+.strip figure.dk{background:var(--dark)}
+.strip figure.wt{background:#fff}
+.strip img,.strip video{height:100%;width:auto;max-width:100%;object-fit:contain}
+.strip figure[data-lb]{cursor:zoom-in}
+.strip figcaption{position:absolute;left:0;bottom:0;padding:3px 8px;font-size:12.5px;background:rgba(0,0,0,.6);color:#fff}
+.strip svg{height:100%;width:auto}
+@media (max-width:700px){.strip figure{height:180px}}
+
+.pcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.pcols>div{display:grid;gap:10px;align-content:start;min-width:0}
+@media (max-width:860px){.pcols{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpis.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpis div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);padding:8px 10px}
+.kpis b{display:block;font-size:20px;font-weight:700;line-height:1.2}
+.kpis div>span{display:block;font-size:14px;color:var(--mute);line-height:1.35;margin-top:2px}
+@media (max-width:600px){.kpis,.kpis.four{grid-template-columns:1fr 1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid var(--line)}
+.tbl th,.tbl td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font-weight:600;background:#eef2f7}
+.tbl td:first-child{color:var(--mute);white-space:nowrap}
+.tbl .r{color:var(--mute);font-size:13px;text-align:right}
+.tbl .pick{font-weight:600;color:var(--text)}
+.tw{overflow-x:auto}
+.choices{padding-left:20px}
+.choices li{margin-bottom:6px}
+.choices b{font-weight:600}
+.choices b::after{content:". "}
+.note{font-style:italic;color:var(--mute);font-size:15.5px}
+.chips{font-size:14.5px;color:var(--mute);margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.chips>span::after{content:", "}
+.chips>span:last-child::after{content:""}
+.chips::before{content:"Outils et compétences : ";font-weight:600;color:var(--text)}
+html[data-lang="en"] .chips::before{content:"Tools and skills: "}
+.opts{padding-left:20px}
+.opts div{display:list-item}
+.pnav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.pnav button{color:var(--accent);font-size:15.5px;text-decoration:underline}
+.pnav button[hidden]{visibility:hidden;display:block}
+
+/* stage */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.org{display:flex;align-items:center;gap:12px}
+.org img{width:48px;height:48px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.role{color:var(--mute)}
+.intro{margin:14px 0}
+.tasks{padding-left:20px}
+.tasks li{margin-bottom:10px}
+.tasks b{display:block;font-weight:600}
+.tasks li>div>span{display:block;color:var(--mute);font-size:15.5px}
+.feature .kpis div{border-top-color:var(--accent)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery figure{position:relative;overflow:hidden;background:#ddd;cursor:zoom-in;margin:0;aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:0;bottom:0;padding:3px 8px;font-size:13px;background:rgba(0,0,0,.55);color:#fff}
+.g-big{grid-column:1/-1;aspect-ratio:16/9!important}
+@media (max-width:860px){.feature{grid-template-columns:1fr}}
+
+/* parcours */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cols h4{margin:0 0 12px}
+.tl{list-style:none}
+.tl li{padding-bottom:14px}
+.tl .when{font-size:14.5px;color:var(--mute)}
+.tl b{display:block;font-weight:600}
+.tl .where{font-size:15.5px}
+.tl p{color:var(--mute);font-size:15.5px;margin-top:2px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card h4{margin:0 0 8px}
+.card ul{list-style:none}
+.card li{padding:3px 0;font-size:16px}
+.card li i{font-style:normal;color:var(--mute);font-size:14px}
+.card li i::before{content:" ("}.card li i::after{content:")"}
+.lv{font-size:16px;padding:3px 0}
+.lv i{font-style:normal;color:var(--mute);font-size:14px}
+.lv i:not(:empty)::before{content:" : "}
+.bar{display:none}
+.extra{margin-top:10px;font-size:15px;color:var(--mute)}
+@media (max-width:760px){.skills{grid-template-columns:1fr}}
+
+/* contact */
+.contact{padding:40px 0}
+.contact p{margin:8px 0 12px;max-width:640px}
+.mail{font-size:18px}
+.contact .cta{margin-top:10px}
+#copy{color:var(--mute);text-decoration:none;font-size:15px}
+.out{display:block;min-height:1.4em;margin-top:6px;font-size:14px;color:var(--mute)}
+footer{padding:20px 0 30px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* visionneuse */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px;gap:10px;color:#eee}
+.lb[hidden]{display:none}
+.lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.lb-img{display:grid;place-items:center;min-height:0}
+.lb-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb button{border:1px solid #666;padding:6px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Navigation">
+  <div class="wrap">
+    <a class="brand" href="#top">Mathis Jacome Ferreira</a>
+    <div class="links">
+      <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="#stage"><span lang="fr">Stage</span><span lang="en">Internship</span></a>
+      <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+      <a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set="fr" aria-pressed="true">FR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="tag">
+      <span lang="fr">Ingénierie industrielle · Arts et Métiers</span>
+      <span lang="en">Industrial Engineering · Arts et Métiers</span>
+    </div>
+    <h1>Mathis<span>Jacome Ferreira</span></h1>
+    <p class="lead" lang="fr">Étudiant en Bachelor Ingénierie Industrielle aux Arts et Métiers de Châlons-en-Champagne, je m’oriente vers la conception mécanique. Mon intérêt pour l’ingénierie est né de ma passion pour l’automobile et le sport automobile. Mes expériences en usinage sur tour CN, en injection plastique et en forge m’ont donné une bonne connaissance de l’atelier, qui guide ma façon de concevoir. J’applique cette démarche à tous mes projets.</p>
+    <p class="lead" lang="en">Industrial Engineering Bachelor’s student at Arts et Métiers in Châlons-en-Champagne, France, I am focusing on mechanical design. My interest in engineering grew out of a passion for cars and motorsport. Experience on a CNC lathe, in plastic injection moulding and in a forge has given me a solid, hands-on understanding of the shop floor, which shapes the way I design. I bring this hands-on approach to all my projects.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projets"><span lang="fr">Voir mes projets</span><span lang="en">See my projects</span> →</a>
+      <a class="btn" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Get in touch</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/mathis-jacome-ferreira-45a188207/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="specs">
+      <div><span class="lab"><span lang="fr">Formation</span><span lang="en">Education</span></span><b>Bachelor ENSAM</b></div>
+      <div><span class="lab"><span lang="fr">CAO &amp; simulation</span><span lang="en">CAD &amp; simulation</span></span><b>SolidWorks · Fusion 360</b></div>
+      <div><span class="lab"><span lang="fr">Langues</span><span lang="en">Languages</span></span><b><span lang="fr">Français · Anglais C1</span><span lang="en">French · English C1</span> · ES · PT</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="block" id="projets">
+  <div class="wrap">
+    <div class="shead">
+      <h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2>
+      <p lang="fr">Les projets sur lesquels je travaille en ce moment, à l’école et à côté.</p>
+      <p lang="en">What I am currently working on, at school and on my own time.</p>
+    </div>
+
+    <div class="ptabs" role="tablist" aria-label="Projets">
+      <button type="button" class="ptab" role="tab" data-p="f1"><span class="num">01</span><span class="nm"><span lang="fr">Monoplace STEM Racing</span><span lang="en">STEM Racing car</span></span><span class="st"><span lang="fr">Réalisé</span><span lang="en">Built</span></span></button>
+      <button type="button" class="ptab" role="tab" data-p="cache"><span class="num">02</span><span class="nm"><span lang="fr">Cache culbuteurs 205 GTI</span><span lang="en">205 GTI rocker cover</span></span><span class="st"><span lang="fr">En cours</span><span lang="en">In progress</span></span></button>
+      <button type="button" class="ptab" role="tab" data-p="fraiseuse"><span class="num">03</span><span class="nm"><span lang="fr">Mini-fraiseuse CN</span><span lang="en">Desktop CNC mill</span></span><span class="st"><span lang="fr">En cours</span><span lang="en">In progress</span></span></button>
+      <button type="button" class="ptab" role="tab" data-p="quickconnect"><span class="num">04</span><span class="nm">Quick Connect</span><span class="st"><span lang="fr">Réalisé</span><span lang="en">Completed</span></span></button>
+      <button type="button" class="ptab" role="tab" data-p="chargeur"><span class="num">05</span><span class="nm"><span lang="fr">Chargeur de billes</span><span lang="en">BB loader</span></span><span class="st"><span lang="fr">En cours</span><span lang="en">In progress</span></span></button>
+    </div>
+
+    <!-- 01 F1 -->
+    <article class="proj" id="f1" role="tabpanel">
+      <div class="phead">
+        <div>
+          <div class="meta"><i class="pill"><span lang="fr">Réalisé</span><span lang="en">Built</span></i><span>STEM Racing™ PRO/UNIV 2025-26</span></div>
+          <h3><span lang="fr">Monoplace STEM Racing <small class="aka">(ex-F1 in Schools)</small></span><span lang="en">STEM Racing car <small class="aka">(formerly F1 in Schools)</small></span></h3>
+          <p lang="fr">Conception d’une mini-monoplace propulsée par une cartouche de gaz comprimé de 8 g, pour un sprint de 20 m. Au sein de l’équipe, j’étais responsable de toute la conception et des choix techniques, avec un objectif clair : minimiser la traînée aérodynamique tout en respectant les contraintes du cahier des charges.</p>
+          <p lang="en">Design of a miniature race car powered by an 8 g compressed-gas cartridge over a 20 m sprint. Within the team, I was in charge of the entire design and all technical choices, with one clear goal: minimise aerodynamic drag while meeting the constraints of the specifications.</p>
+        </div>
+        <div class="kpis">
+          <div><b><span lang="fr">0,48 N</span><span lang="en">0.48 N</span></b><span lang="fr">traînée totale à 20 m/s</span><span lang="en">total drag at 20 m/s</span></div>
+          <div><b>90 %</b><span lang="fr">traînée de pression (forme)</span><span lang="en">pressure (form) drag</span></div>
+          <div><b>≈ 20 cm²</b><span lang="fr">surface de traînée Cd·A</span><span lang="en">drag area Cd·A</span></div>
+        </div>
+      </div>
+      <div class="strip">
+        <figure><video src="img/f1-launch.mp4" poster="img/f1-launch-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><span lang="fr">Lancement, piste de 20 m</span><span lang="en">Launch, 20 m track</span></figcaption></figure>
+        <figure class="wt" data-lb data-cap-fr="Modèle 3D sous Fusion 360" data-cap-en="3D model in Fusion 360"><img src="img/f1.png" alt="Modèle 3D de la monoplace"><figcaption><span lang="fr">Modèle 3D</span><span lang="en">3D model</span></figcaption></figure>
+        <figure data-lb data-cap-fr="Premier prototype imprimé en 3D" data-cap-en="First 3D-printed prototype"><img src="img/f1-print.jpg" alt="Prototype imprimé en 3D"><figcaption><span lang="fr">Prototype imprimé en 3D</span><span lang="en">3D-printed prototype</span></figcaption></figure>
+        <figure class="wt" data-lb data-cap-fr="Vue de côté : lignes de courant colorées par la vitesse" data-cap-en="Side view: streamlines coloured by velocity"><img src="img/cfd-cote.jpg" alt="Lignes de courant, vue de côté"><figcaption><span lang="fr">CFD : lignes de courant, vue de côté</span><span lang="en">CFD: streamlines, side view</span></figcaption></figure>
+        <figure class="wt" data-lb data-cap-fr="Lignes de courant autour de l’aileron avant et de la roue" data-cap-en="Streamlines around the front wing and wheel"><img src="img/cfd-aileron.jpg" alt="Lignes de courant autour de l’aileron avant"><figcaption><span lang="fr">CFD : aileron avant et roue</span><span lang="en">CFD: front wing and wheel</span></figcaption></figure>
+      </div>
+      <div class="pcols">
+        <div>
+          <h4><span lang="fr">Cahier des charges (extraits)</span><span lang="en">Key requirements</span></h4>
+          <div class="tw"><table class="tbl"><tbody>
+            <tr><td><span lang="fr">Masse minimale</span><span lang="en">Minimum weight</span></td><td><span lang="fr">48,0 g</span><span lang="en">48.0 g</span></td><td class="r">T3.6</td></tr>
+            <tr><td><span lang="fr">Largeur / hauteur</span><span lang="en">Width / height</span></td><td>65–85 / ≤ 65 mm</td><td class="r">T3.4–3.5</td></tr>
+            <tr><td><span lang="fr">Empattement</span><span lang="en">Wheelbase</span></td><td>120–140 mm</td><td class="r">T7.3</td></tr>
+          </tbody></table></div>
+          <h4><span lang="fr">Mes choix de conception</span><span lang="en">My design choices</span></h4>
+          <ul class="choices">
+            <li><b><span lang="fr">Masse minimale sur les pièces en rotation</span><span lang="en">Minimum mass on rotating parts</span></b><span lang="fr">Roues et axes allégés au maximum : moins d’inertie à mettre en rotation, donc plus d’énergie de la cartouche convertie en vitesse sur les 20 m.</span><span lang="en">Wheels and axles lightened as much as possible: less rotational inertia, so more of the cartridge’s energy goes into speed over 20 m.</span></li>
+            <li><b><span lang="fr">Déflecteurs sur l’aileron avant</span><span lang="en">Deflectors on the front wing</span></b><span lang="fr">Ils écartent l’air des roues avant, l’un des éléments les plus pénalisants en traînée sur une monoplace, et le canalisent vers la partie centrale de la voiture, évidée pour lui laisser un passage dégagé.</span><span lang="en">They steer airflow away from the front wheels, one of the biggest sources of drag on an open-wheel car, and channel it towards the centre of the car, which is hollowed out to give it a clear path.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="fr">Validation par simulation CFD</span><span lang="en">CFD validation</span></h4>
+          <p lang="fr">Pour vérifier ces choix, j’ai mené une simulation aérodynamique complète sous SimScale : écoulement incompressible à 20 m/s, modèle de turbulence k-ω SST, maillage d’environ 5 millions de cellules. La voiture est placée dans une soufflerie virtuelle de 2,1 m de long, et la traînée est mesurée sur les 591 faces de la carrosserie.</p>
+          <p lang="en">To check these choices, I ran a full aerodynamic simulation in SimScale: incompressible flow at 20 m/s, k-ω SST turbulence model, a mesh of about 5 million cells. The car sits in a 2.1 m virtual wind tunnel, and drag is integrated over the 591 faces of the body.</p>
+          <ul class="choices">
+            <li><b><span lang="fr">L’aileron avant fait son travail</span><span lang="en">The front wing does its job</span></b><span lang="fr">Les déflecteurs écartent l’air des roues avant, qui se retrouvent dans une zone d’air ralenti, et le dirigent vers la partie centrale évidée.</span><span lang="en">The deflectors steer air away from the front wheels, which end up in slower air, and send it towards the hollowed-out centre section.</span></li>
+            <li><b><span lang="fr">L’écoulement reste attaché sur le nez et la carrosserie</span><span lang="en">Flow stays attached over the nose and body</span></b><span lang="fr">Les lignes de courant restent régulières le long du nez et du dessus de la carrosserie, sans décollement.</span><span lang="en">Streamlines stay smooth along the nose and the top of the body, with no separation.</span></li>
+            <li><b><span lang="fr">L’arrière concentre les pertes</span><span lang="en">The rear is where the losses are</span></b><span lang="fr">Derrière le logement de la cartouche, coupé net, se forme un sillage turbulent bien visible, tout comme derrière les roues arrière non protégées.</span><span lang="en">A clear turbulent wake forms behind the blunt cartridge housing, and behind the unshielded rear wheels.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="chips"><span>Fusion 360</span><span><span lang="fr">Réduction de traînée</span><span lang="en">Drag reduction</span></span><span><span lang="fr">Travail d’équipe</span><span lang="en">Teamwork</span></span><span><span lang="fr">Conformité réglementaire</span><span lang="en">Regulatory compliance</span></span><span><span lang="fr">CNC / impression 3D</span><span lang="en">CNC / 3D printing</span></span><span><span lang="fr">CFD SimScale</span><span lang="en">CFD (SimScale)</span></span></div>
+    </article>
+
+    <!-- 02 Cache culbuteurs -->
+    <article class="proj" id="cache" role="tabpanel">
+      <div class="phead">
+        <div>
+          <div class="meta"><i class="pill"><span lang="fr">En cours</span><span lang="en">In progress</span></i><span lang="fr">Industrialisation, présérie</span><span lang="en">Industrialisation, pre-series</span></div>
+          <h3><span lang="fr">Cache culbuteurs de Peugeot 205 GTI <small class="aka">(moteur XU)</small></span><span lang="en">Peugeot 205 GTI rocker cover <small class="aka">(XU engine)</small></span></h3>
+          <p lang="fr">Projet d’industrialisation : réaliser une présérie de 10 pièces pour un préparateur automobile (marquage « Batteux Compétition »). La grosse question est le choix du procédé : fonderie puis reprise d’usinage, ou usinage complet dans la masse. Pour 10 pièces, ça se joue sur le coût et le délai.</p>
+          <p lang="en">Industrialisation project: produce a 10-part pre-series for an automotive tuner (“Batteux Compétition” branding). The main question is the process: casting followed by finish machining, or machining the whole part from solid. For 10 parts, it comes down to cost and lead time.</p>
+        </div>
+        <div class="kpis">
+          <div><b>16/16</b><span lang="fr">cotes conformes au contrôle MMT</span><span lang="en">features in tolerance on the CMM</span></div>
+          <div><b>≈ 21</b><span lang="fr">facteur de sécurité</span><span lang="en">safety factor</span></div>
+          <div><b>377×141×55</b><span lang="fr">encombrement en mm</span><span lang="en">envelope in mm</span></div>
+        </div>
+      </div>
+      <div class="strip">
+        <figure data-lb data-cap-fr="Avant : pièce d’origine sur le moteur XU" data-cap-en="Before: original part on the XU engine"><img src="img/cache-origine.jpg" alt="Cache culbuteurs d’origine"><figcaption><span lang="fr">Avant : pièce d’origine</span><span lang="en">Before: original part</span></figcaption></figure>
+        <figure class="dk" data-lb data-cap-fr="Après : nouvelle conception sous Fusion 360" data-cap-en="After: new design in Fusion 360"><img src="img/cache-culbuteur.png" alt="Nouvelle conception du cache"><figcaption><span lang="fr">Après : nouvelle conception</span><span lang="en">After: new design</span></figcaption></figure>
+        <figure class="wt" data-lb data-cap-fr="Simulation statique : contrainte de Von Mises" data-cap-en="Static simulation: Von Mises stress"><img src="img/cache-simu.jpg" alt="Simulation statique du cache culbuteurs"><figcaption><span lang="fr">Simulation statique</span><span lang="en">Static simulation</span></figcaption></figure>
+        <figure class="wt" data-lb data-cap-fr="Plan coté A3, échelle 1:2" data-cap-en="Dimensioned A3 drawing, 1:2 scale"><img src="img/plan-cache.jpg" alt="Plan coté du cache culbuteurs"><figcaption><span lang="fr">Plan coté A3</span><span lang="en">A3 drawing</span></figcaption></figure>
+      </div>
+      <div class="pcols">
+        <div>
+          <h4><span lang="fr">Dossier et partenariat</span><span lang="en">Deliverables and partnership</span></h4>
+          <p lang="fr">Le dossier comprend la modélisation 3D, la mise en plan cotée et tolérancée (A3, 1:2, projection européenne, matière : aluminium moulé) et un rapport de contrôle sur machine à mesurer tridimensionnelle (MMT), avec une tolérance de ±0,02° sur l’angle du reniflard (45,4°).</p>
+          <p lang="en">Deliverables include the 3D model, a fully dimensioned and toleranced drawing (A3, 1:2, first-angle projection, material: cast aluminium) and a coordinate-measuring-machine (CMM) inspection report, with a ±0.02° tolerance on the breather angle (45.4°).</p>
+          <p lang="fr">L’estimation des coûts et la définition des processus de fabrication sont menées en collaboration avec les étudiants du BTS CPRP (Conception des Processus de Réalisation de Produits) du lycée Oehmichen de Châlons-en-Champagne.</p>
+          <p lang="en">Cost estimation and manufacturing process planning are carried out in collaboration with students from the BTS CPRP programme (Product Manufacturing Process Design) at Lycée Oehmichen, Châlons-en-Champagne.</p>
+          <h4><span lang="fr">Procédés étudiés</span><span lang="en">Processes under study</span></h4>
+          <div class="opts"><div><span lang="fr">Fonderie + reprise d’usinage</span><span lang="en">Casting + finish machining</span></div><div><span lang="fr">Usinage complet dans la masse</span><span lang="en">Full machining from solid</span></div></div>
+          <p class="note"><span lang="fr">Choix en cours, sur la base de l’estimation des coûts du BTS CPRP.</span><span lang="en">Decision in progress, based on the BTS CPRP cost estimate.</span></p>
+        </div>
+        <div>
+          <h4><span lang="fr">Vérification par simulation</span><span lang="en">Simulation check</span></h4>
+          <p lang="fr">Une étude statique sous Fusion 360 (aluminium AlSi10Mg, effort de 1 300 N sur les fixations) donne une contrainte maximale de 11 MPa pour une limite élastique de 240 MPa, et un déplacement de seulement 0,006 mm. La pièce est donc largement dimensionnée : ses épaisseurs sont dictées par les contraintes de fonderie et l’étanchéité du joint, pas par la résistance mécanique.</p>
+          <p lang="en">A static study in Fusion 360 (AlSi10Mg aluminium, 1,300 N on the mounting points) gives a peak stress of 11 MPa against a 240 MPa yield strength, and a displacement of only 0.006 mm. The part is therefore well within its limits: wall thicknesses are driven by casting constraints and gasket sealing, not by mechanical strength.</p>
+          <div class="kpis two">
+            <div><b>11 MPa</b><span lang="fr">contrainte max (Von Mises)</span><span lang="en">peak stress (Von Mises)</span></div>
+            <div><b><span lang="fr">0,006 mm</span><span lang="en">0.006 mm</span></b><span lang="fr">déplacement max</span><span lang="en">max displacement</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="chips"><span>Fusion 360</span><span><span lang="fr">Estimation des coûts</span><span lang="en">Cost estimation</span></span><span>Industrialisation</span><span><span lang="fr">Fonderie vs usinage</span><span lang="en">Casting vs machining</span></span><span><span lang="fr">Mise en plan</span><span lang="en">Drafting</span></span><span><span lang="fr">Tolérancement</span><span lang="en">Tolerancing</span></span><span><span lang="fr">Métrologie MMT</span><span lang="en">CMM metrology</span></span><span><span lang="fr">Simulation statique</span><span lang="en">Static FEA</span></span></div>
+    </article>
+
+    <!-- 03 Fraiseuse -->
+    <article class="proj" id="fraiseuse" role="tabpanel">
+      <div class="phead">
+        <div>
+          <div class="meta"><i class="pill"><span lang="fr">En cours</span><span lang="en">In progress</span></i><span lang="fr">Conception produit, design-to-cost</span><span lang="en">Product design, design-to-cost</span></div>
+          <h3><span lang="fr">Mini-fraiseuse CN 3 axes pour l’aluminium</span><span lang="en">3-axis desktop CNC mill for aluminium</span></h3>
+          <p lang="fr">Conception complète d’une petite fraiseuse à commande numérique capable d’usiner de l’aluminium à ±0,1 mm. L’objectif : usiner un cube d’aluminium de 10 cm de côté. La démarche part des conditions de coupe pour remonter aux efforts, au choix de la broche et des moteurs, puis au dimensionnement de la structure et des transmissions.</p>
+          <p lang="en">Full design of a small CNC milling machine able to cut aluminium to ±0.1 mm. The goal: machining a 10 cm aluminium cube (100 mm on each side). The approach starts from cutting conditions and works back to forces, spindle and motor selection, then structure and drive sizing.</p>
+        </div>
+        <div class="kpis two">
+          <div><b>10×10×10 cm</b><span lang="fr">cube d’aluminium à usiner</span><span lang="en">aluminium cube to machine</span></div>
+          <div><b>~84 N</b><span lang="fr">effort de coupe, fraise 2 dents Ø5</span><span lang="en">cutting force, 2-flute Ø5 end mill</span></div>
+          <div><b><span lang="fr">900 €</span><span lang="en">€900</span></b><span lang="fr">prix de vente cible, rentable</span><span lang="en">target retail price, profitable</span></div>
+          <div><b><span lang="fr">±0,1 mm</span><span lang="en">±0.1 mm</span></b><span lang="fr">précision visée</span><span lang="en">target accuracy</span></div>
+        </div>
+      </div>
+      <div class="strip">
+        <figure class="wt" data-lb data-cap-fr="Bâti : portique et table rainurée" data-cap-en="Frame: gantry and T-slot table"><img src="img/cnc.png" alt="Bâti de la fraiseuse"><figcaption><span lang="fr">Bâti : portique et table rainurée</span><span lang="en">Frame: gantry and T-slot table</span></figcaption></figure>
+        <figure class="wt" data-lb data-cap-fr="Axe Z : broche ER11 et guidages" data-cap-en="Z axis: ER11 spindle and guides"><img src="img/cnc-translation.png" alt="Axe Z de la fraiseuse"><figcaption><span lang="fr">Axe Z : broche ER11 et guidages</span><span lang="en">Z axis: ER11 spindle and guides</span></figcaption></figure>
+      </div>
+      <div class="pcols">
+        <div>
+          <h4><span lang="fr">Design-to-cost</span><span lang="en">Design-to-cost</span></h4>
+          <p lang="fr">Contrainte clé : la machine doit pouvoir être vendue 900 € tout en restant rentable. Chaque choix est donc un compromis coût / performance, par exemple un bâti en profilés aluminium plutôt qu’une structure plus rigide mais plus chère, ou des moteurs NEMA 17 pour leur rapport qualité-prix.</p>
+          <p lang="en">Key constraint: the machine must sell for €900 while remaining profitable. Every choice is therefore a cost / performance trade-off, e.g. an aluminium-extrusion frame rather than a stiffer but more expensive structure, or NEMA 17 steppers for their price-to-performance ratio.</p>
+          <h4><span lang="fr">Composants retenus</span><span lang="en">Selected components</span></h4>
+          <div class="tw"><table class="tbl"><tbody>
+            <tr><td><span lang="fr">Broche</span><span lang="en">Spindle</span></td><td><span lang="fr">300 W, ER11, 48 V, 8 000 à 10 000 tr/min</span><span lang="en">300 W, ER11, 48 V, 8,000–10,000 rpm</span></td></tr>
+            <tr><td><span lang="fr">Moteurs d’axes</span><span lang="en">Axis motors</span></td><td><span lang="fr">Pas à pas NEMA 17</span><span lang="en">NEMA 17 steppers</span></td></tr>
+            <tr><td><span lang="fr">Transmission</span><span lang="en">Drive</span></td><td><span lang="fr">Vis Ø8, pas de 2 mm</span><span lang="en">Ø8 lead screws, 2 mm pitch</span></td></tr>
+            <tr><td><span lang="fr">Bâti et plateau</span><span lang="en">Frame and table</span></td><td><span lang="fr">Profilés aluminium, plateau acier de 25 mm</span><span lang="en">Aluminium extrusions, 25 mm steel table</span></td></tr>
+            <tr><td><span lang="fr">Structure</span><span lang="en">Structure</span></td><td><span lang="fr">Tenue ≥ 100 N par axe</span><span lang="en">Withstands ≥ 100 N per axis</span></td></tr>
+          </tbody></table></div>
+        </div>
+        <div>
+          <h4><span lang="fr">Choix d’architecture</span><span lang="en">Architecture choice</span></h4>
+          <div class="tw"><table class="tbl">
+            <thead><tr><th></th><th><span lang="fr">Fraiseuse fixe + table XY (retenue)</span><span lang="en">Fixed head + XY table (selected)</span></th><th><span lang="fr">Portique mobile</span><span lang="en">Moving gantry</span></th></tr></thead>
+            <tbody>
+              <tr><td><span lang="fr">Rigidité</span><span lang="en">Stiffness</span></td><td class="pick"><span lang="fr">Très bonne</span><span lang="en">Very good</span></td><td><span lang="fr">Sensible à la flexion et à la torsion</span><span lang="en">Prone to bending and torsion</span></td></tr>
+              <tr><td><span lang="fr">Vibrations sur l’alu</span><span lang="en">Vibration on aluminium</span></td><td class="pick"><span lang="fr">Limitées</span><span lang="en">Limited</span></td><td><span lang="fr">Risque accru</span><span lang="en">Higher risk</span></td></tr>
+              <tr><td><span lang="fr">Masse en mouvement</span><span lang="en">Moving mass</span></td><td class="pick"><span lang="fr">Table + pièce</span><span lang="en">Table + part</span></td><td><span lang="fr">Portique + broche</span><span lang="en">Gantry + spindle</span></td></tr>
+              <tr><td><span lang="fr">Complexité</span><span lang="en">Complexity</span></td><td class="pick"><span lang="fr">Guidages superposés</span><span lang="en">Stacked guides</span></td><td><span lang="fr">Synchronisation des 2 côtés</span><span lang="en">Both sides must stay in sync</span></td></tr>
+              <tr><td><span lang="fr">Coût</span><span lang="en">Cost</span></td><td class="pick"><span lang="fr">Table XY rigide plus chère</span><span lang="en">A stiff XY table costs more</span></td><td><span lang="fr">Souvent économique (profilés)</span><span lang="en">Often cheap (extrusions)</span></td></tr>
+            </tbody>
+          </table></div>
+          <p class="note"><span lang="fr">Architecture à fraiseuse fixe retenue : la rigidité prime pour usiner du métal. Les économies sont faites ailleurs, sur le bâti en profilés et les composants standard.</span><span lang="en">Fixed-head architecture selected: stiffness comes first when cutting metal. Savings are made elsewhere, on the extrusion frame and off-the-shelf parts.</span></p>
+        </div>
+      </div>
+      <div class="chips"><span>Fusion 360</span><span><span lang="fr">Conditions de coupe</span><span lang="en">Cutting parameters</span></span><span><span lang="fr">Dimensionnement</span><span lang="en">Sizing</span></span><span><span lang="fr">Analyse multicritère</span><span lang="en">Trade-off analysis</span></span><span>Design-to-cost</span></div>
+    </article>
+
+    <!-- 04 Quick Connect -->
+    <article class="proj" id="quickconnect" role="tabpanel">
+      <div class="phead">
+        <div>
+          <div class="meta"><i class="pill"><span lang="fr">Réalisé</span><span lang="en">Completed</span></i><span lang="fr">Projet d’équipe, Arts et Métiers (4 étudiants)</span><span lang="en">Team project, Arts et Métiers (4 students)</span></div>
+          <h3><span lang="fr">Quick Connect — Raccord rapide laiton <small class="aka">(type GEKA)</small></span><span lang="en">Quick Connect — Brass hose coupling <small class="aka">(GEKA-type)</small></span></h3>
+          <p lang="fr">Conception d’un raccord rapide en laiton à griffes pour tuyaux d’arrosage Ø 12,5 mm, pensé pour éliminer les fuites et déconnexions des raccords plastique du commerce. Mon rôle : CAO complète, choix de la solution technique, prédimensionnement et plans.</p>
+          <p lang="en">Design of a brass quick-connect claw coupling for Ø 12.5 mm garden hoses, engineered to eliminate the leaks and disconnections common with standard plastic fittings. My role: full CAD, technical solution selection, pre-dimensioning and drawings.</p>
+        </div>
+        <div class="kpis">
+          <div><b>×2,4</b><span lang="fr">facteur de sécurité en arrachement</span><span lang="en">pull-out safety factor</span></div>
+        </div>
+      </div>
+      <div class="strip">
+        <figure class="dk" data-lb data-cap-fr="Raccord assemblé : deux demi-raccords accouplés" data-cap-en="Assembled coupling: two half-couplings joined"><img src="img/qc-assembled.png" alt="Raccord assemblé"><figcaption><span lang="fr">Raccord assemblé</span><span lang="en">Assembled coupling</span></figcaption></figure>
+        <figure class="dk" data-lb data-cap-fr="Demi-raccord avec griffes et embout cannelé" data-cap-en="Half-coupling with claw arms and barbed spigot"><img src="img/qc-half.png" alt="Demi-raccord"><figcaption><span lang="fr">Demi-raccord avec griffes</span><span lang="en">Half-coupling with claws</span></figcaption></figure>
+      </div>
+      <div class="pcols">
+        <div>
+          <h4><span lang="fr">Spécifications clés</span><span lang="en">Key specifications</span></h4>
+          <div class="tw"><table class="tbl"><tbody>
+            <tr><td><span lang="fr">Connexion</span><span lang="en">Connection</span></td><td><span lang="fr">¼ de tour, sans outil, &lt; 3 s, compatible GEKA (40 mm)</span><span lang="en">¼-turn, tool-free, &lt; 3 s, GEKA-compatible (40 mm)</span></td></tr>
+            <tr><td><span lang="fr">Matériau</span><span lang="en">Material</span></td><td><span lang="fr">Laiton CW617N — matriçage à chaud + usinage CNC</span><span lang="en">Brass CW617N — hot forging + CNC machining</span></td></tr>
+            <tr><td><span lang="fr">Étanchéité</span><span lang="en">Sealing</span></td><td><span lang="fr">Joint EPDM 70 Shore A, éclatement &gt; 20 bar</span><span lang="en">EPDM seal 70 Shore A, burst &gt; 20 bar</span></td></tr>
+            <tr><td><span lang="fr">Tenue du tuyau</span><span lang="en">Hose retention</span></td><td><span lang="fr">Embout cannelé 6 crans + écrou G ¾", arrachement ≥ 300 N</span><span lang="en">6-barb spigot + G ¾" nut, pull-out ≥ 300 N</span></td></tr>
+            <tr><td><span lang="fr">Durée de vie</span><span lang="en">Durability</span></td><td><span lang="fr">10 ans, ≥ 5 000 cycles, joints remplaçables</span><span lang="en">10 years, ≥ 5,000 cycles, replaceable seals</span></td></tr>
+            <tr><td><span lang="fr">Environnement</span><span lang="en">Environment</span></td><td><span lang="fr">–10 à +60 °C, 96 h brouillard salin, chute 1,5 m béton</span><span lang="en">–10 to +60 °C, 96 h salt spray, 1.5 m drop onto concrete</span></td></tr>
+            <tr><td><span lang="fr">Fabrication</span><span lang="en">Manufacturing</span></td><td><span lang="fr">100 % France (Vallée de l’Arve), &gt; 95 % recyclable</span><span lang="en">100 % France (Vallée de l’Arve), &gt; 95 % recyclable</span></td></tr>
+          </tbody></table></div>
+        </div>
+        <div>
+          <h4><span lang="fr">Prédimensionnement</span><span lang="en">Pre-dimensioning</span></h4>
+          <p lang="fr">Effort de séparation à 10 bar : ~123 N, bien en dessous des 300 N du cahier des charges (facteur ×2,4). Contrainte dans la paroi à 20 bar : ~15 MPa contre 200 MPa de limite élastique du CW617N.</p>
+          <p lang="en">Separation force at 10 bar: ~123 N, well below the 300 N spec (×2.4 safety factor). Wall stress at 20 bar: ~15 MPa vs. 200 MPa yield strength of CW617N.</p>
+        </div>
+      </div>
+      <div class="chips"><span>Fusion 360</span><span><span lang="fr">Analyse fonctionnelle</span><span lang="en">Functional analysis</span></span><span><span lang="fr">Cahier des charges</span><span lang="en">Requirements spec</span></span><span><span lang="fr">Prédimensionnement</span><span lang="en">Pre-dimensioning</span></span><span><span lang="fr">Travail d’équipe</span><span lang="en">Teamwork</span></span><span>CAPEX</span></div>
+    </article>
+
+    <!-- 05 Chargeur de billes -->
+    <article class="proj" id="chargeur" role="tabpanel">
+      <div class="phead">
+        <div>
+          <div class="meta"><i class="pill"><span lang="fr">Démarré en novembre 2026</span><span lang="en">Started November 2026</span></i><span lang="fr">Projet perso, mécatronique</span><span lang="en">Personal project, mechatronics</span></div>
+          <h3><span lang="fr">Chargeur de billes airsoft motorisé</span><span lang="en">Motorised airsoft BB loader</span></h3>
+          <p lang="fr">Un loader qui remplit le chargeur d’une réplique tout seul. On pose le chargeur sur l’embout, un fin de course le détecte et le moteur démarre. Il s’arrête quand le chargeur est plein ou quand on le retire. Le projet est en cours.</p>
+          <p lang="en">A loader that fills an airsoft magazine on its own. You put the magazine on the nozzle, a limit switch detects it and the motor starts. It stops when the magazine is full or when you pull it off. The project is in progress.</p>
+        </div>
+        <div class="kpis">
+          <div><b>&lt; 20 s</b><span lang="fr">pour un chargeur de 120 billes</span><span lang="en">to fill a 120-round magazine</span></div>
+          <div><b>1000</b><span lang="fr">billes dans le réservoir</span><span lang="en">BBs in the hopper</span></div>
+          <div><b>&lt; 400 g</b><span lang="fr">à vide, utilisable à une main</span><span lang="en">empty, usable one-handed</span></div>
+        </div>
+      </div>
+      <div class="pcols">
+        <div>
+          <figure style="margin:0"><svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans 3, sans-serif" font-size="13" style="width:100%;height:auto;background:#fff;border:1px solid var(--line)">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<g fill="none" stroke="#555" stroke-width="1.3">
+<rect x="14" y="20" width="110" height="40"/><rect x="14" y="90" width="110" height="40"/>
+<rect x="185" y="20" width="120" height="40"/><rect x="355" y="20" width="110" height="40"/><rect x="355" y="90" width="110" height="40"/>
+<rect x="185" y="125" width="120" height="40"/><rect x="185" y="215" width="120" height="44" stroke="#1f4e79" stroke-width="1.8"/>
+<rect x="14" y="200" width="125" height="74" stroke-dasharray="4 3"/><rect x="345" y="215" width="120" height="44"/>
+<path d="M69 60V88" marker-end="url(#ar)"/><path d="M124 110H150V40H183" marker-end="url(#ar)"/><path d="M305 40H353" marker-end="url(#ar)"/>
+<path d="M410 60V88" marker-end="url(#ar)"/><path d="M150 110V145H183" marker-end="url(#ar)"/><path d="M245 165V213" marker-end="url(#ar)"/>
+<path d="M139 237H183" marker-end="url(#ar)"/><path d="M305 237H343" marker-end="url(#ar)"/><path d="M410 213V132" marker-end="url(#ar)"/>
+<path d="M245 213V185H340V62" stroke-dasharray="3 3"/>
+</g>
+<g fill="#222" text-anchor="middle">
+<text x="69" y="38">LiPo 3S 11,1 V</text><text x="69" y="53" fill="#6b6b6b" font-size="11">T-Dean</text>
+<text x="69" y="108">Fusible 2 A</text><text x="69" y="123" fill="#6b6b6b" font-size="11">+ interrupteur</text>
+<text x="245" y="38">Capteur courant</text><text x="245" y="53" fill="#6b6b6b" font-size="11">INA219</text>
+<text x="410" y="38">Pilote moteur</text><text x="410" y="53" fill="#6b6b6b" font-size="11">DRV8871</text>
+<text x="410" y="108">Moteur RS 413</text><text x="410" y="123" fill="#6b6b6b" font-size="11">roue 8 alvéoles</text>
+<text x="245" y="143">Abaisseur</text><text x="245" y="158" fill="#6b6b6b" font-size="11">12 V vers 5 V</text>
+<text x="245" y="235" font-weight="700">Arduino Nano</text><text x="245" y="250" fill="#6b6b6b" font-size="11">logique de remplissage</text>
+<text x="76" y="220" font-size="12">Fin de course</text><text x="76" y="237" font-size="12">Barrière IR</text><text x="76" y="254" font-size="12">Bouton débloquer</text>
+<text x="405" y="234">LED verte</text><text x="405" y="250">LED rouge</text>
+</g></svg>
+            <figcaption class="mono" style="margin-top:6px"><span lang="fr">Schéma de principe de l’électronique.</span><span lang="en">Block diagram of the electronics.</span></figcaption>
+          </figure>
+        </div>
+        <div>
+          <h4><span lang="fr">Détection</span><span lang="en">Sensing</span></h4>
+          <div class="tw"><table class="tbl"><tbody>
+            <tr><td><span lang="fr">Chargeur posé / retiré</span><span lang="en">Magazine on / off</span></td><td><span lang="fr">Micro-interrupteur dans l’embout</span><span lang="en">Micro switch in the nozzle</span></td></tr>
+            <tr><td><span lang="fr">Chargeur plein</span><span lang="en">Magazine full</span></td><td><span lang="fr">Le moteur force, le courant monte (INA219)</span><span lang="en">Motor stalls, current rises (INA219)</span></td></tr>
+            <tr><td><span lang="fr">Réservoir vide</span><span lang="en">Hopper empty</span></td><td><span lang="fr">Plus aucune bille ne coupe la barrière infrarouge</span><span lang="en">No more BBs break the infrared beam</span></td></tr>
+            <tr><td><span lang="fr">Bille coincée</span><span lang="en">Jammed BB</span></td><td><span lang="fr">Bouton qui fait tourner la roue en arrière</span><span lang="en">Button that runs the wheel backwards</span></td></tr>
+          </tbody></table></div>
+          <h4><span lang="fr">Mécanique</span><span lang="en">Mechanics</span></h4>
+          <p lang="fr">Les billes sont poussées une par une par une roue de 24 mm à 8 alvéoles de 6,4 mm, avec 0,3 à 0,5 mm de jeu dans son carter. Le moteur tourne à environ 80 tr/min, soit à peu près 10 billes par seconde en théorie, pour 6 demandées. Les parois du réservoir sont inclinées à 45° minimum pour que les billes descendent seules. Toutes les pièces sont imprimées en PETG, avec une lamelle anti-blocage en TPU.</p>
+          <p lang="en">BBs are pushed one at a time by a 24 mm wheel with eight 6.4 mm pockets, running with 0.3 to 0.5 mm clearance in its housing. The motor turns at about 80 rpm, which gives roughly 10 BBs per second in theory against the 6 required. Hopper walls are sloped at 45° or more so the BBs feed by gravity. All parts are printed in PETG, with a TPU anti-jam flap.</p>
+        </div>
+      </div>
+      <div class="chips"><span>Fusion 360</span><span>Arduino</span><span><span lang="fr">Cahier des charges</span><span lang="en">Requirements spec</span></span><span><span lang="fr">Capteurs</span><span lang="en">Sensors</span></span><span><span lang="fr">Impression 3D</span><span lang="en">3D printing</span></span></div>
+    </article>
+
+    <div class="pnav">
+      <button type="button" id="pprev">← <span class="lbl"></span></button>
+      <button type="button" id="pnext"><span class="lbl"></span> →</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="stage">
+  <div class="wrap">
+    <div class="shead">
+      <h2><span lang="fr">Stage en forge</span><span lang="en">Forge internship</span></h2>
+      <p class="mono"><span lang="fr">19 janvier – 13 février 2026</span><span lang="en">19 January – 13 February 2026</span></p>
+    </div>
+    <div class="feature">
+      <div>
+        <div class="org"><img src="img/logo-fdc.jpg" alt="Forges de Courcelles"><div><h3>Forges de Courcelles</h3><div class="role"><span lang="fr">Stagiaire opérateur, secteur parachèvement (groupe SIFCOR)</span><span lang="en">Production intern, finishing department (SIFCOR group)</span></div></div></div>
+        <p class="intro" lang="fr">Un mois sur un site de forge qui exploite parmi les plus grosses presses d’Europe et fournit des pièces de sécurité à l’industrie automobile : vilebrequins, arbres d’équilibrage, triangles, porte-moyeux.</p>
+        <p class="intro" lang="en">One month at a forging plant running some of the largest presses in Europe and supplying safety-critical parts to the automotive industry: crankshafts, balance shafts, control arms, wheel hubs.</p>
+        <ol class="tasks">
+          <li><div><b><span lang="fr">Certification COFREND niveau 1 en magnétoscopie</span><span lang="en">COFREND Level 1 certification in magnetic particle testing</span></b><span lang="fr">Formation de 3 jours (théorie + pratique), examen sans erreur tolérée, puis prise de poste en cabine UV sur la ligne MAE (arbres d’équilibrage).</span><span lang="en">3-day training (theory + practice), zero-error practical exam, then operator role in the UV inspection booth on the balance-shaft line.</span></div></li>
+          <li><div><b><span lang="fr">Calibrage sur presse 1 250 t &amp; contrôle 3D</span><span lang="en">Sizing on a 1,250-t press &amp; CMM inspection</span></b><span lang="fr">Mise à la cote de surfaces avant usinage, contrôle sur machine tridimensionnelle (3 pièces / bac).</span><span lang="en">Sizing surfaces to spec before machining, with coordinate-measuring-machine checks (3 parts per bin).</span></div></li>
+          <li><div><b><span lang="fr">Traitement thermique</span><span lang="en">Heat treatment</span></b><span lang="fr">Trempe à l’huile après four à 880 °C puis revenu à 610 °C sur vilebrequins moto, essais de dureté Brinell horaires.</span><span lang="en">Oil quenching after 880 °C furnace, then tempering at 610 °C on motorcycle crankshafts, with hourly Brinell hardness tests.</span></div></li>
+          <li><div><b><span lang="fr">Décriquetage</span><span lang="en">Defect grinding</span></b><span lang="fr">Meulage des défauts repérés au contrôle (bavures, lignes de métal) avant recontrôle.</span><span lang="en">Grinding out flagged defects (burrs, metal lines) before re-inspection.</span></div></li>
+        </ol>
+        <div class="kpis" style="margin-top:20px">
+          <div><b><span lang="fr">8 000 t</span><span lang="en">8,000 t</span></b><span lang="fr">plus grosse presse du site</span><span lang="en">largest press on site</span></div>
+          <div><b>4 M+</b><span lang="fr">vilebrequins produits en 2025</span><span lang="en">crankshafts made in 2025</span></div>
+          <div><b><span lang="fr">~1 200</span><span lang="en">~1,200</span></b><span lang="fr">pièces par heure en contrôle</span><span lang="en">parts per hour on inspection</span></div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="g-big" data-lb data-cap-fr="Presse de 8 000 t" data-cap-en="8,000 t press"><img src="img/presse-8000t.jpg" alt=""><figcaption><span lang="fr">Presse de 8 000 t</span><span lang="en">8,000 t press</span></figcaption></figure>
+        <figure data-lb data-cap-fr="Cabine UV de magnétoscopie" data-cap-en="UV magnetic particle booth"><img src="img/p5.jpg" alt=""><figcaption><span lang="fr">Cabine UV de magnétoscopie</span><span lang="en">UV magnetic particle booth</span></figcaption></figure>
+        <figure data-lb data-cap-fr="Contrôle 3D" data-cap-en="3D inspection"><img src="img/p2.jpg" alt=""><figcaption><span lang="fr">Contrôle 3D</span><span lang="en">3D inspection</span></figcaption></figure>
+        <figure data-lb data-cap-fr="Décriquetage" data-cap-en="Defect grinding"><img src="img/p8.jpg" alt=""><figcaption><span lang="fr">Décriquetage</span><span lang="en">Defect grinding</span></figcaption></figure>
+        <figure data-lb data-cap-fr="Ligne robotisée" data-cap-en="Robotic line"><img src="img/p7.jpg" alt=""><figcaption><span lang="fr">Ligne robotisée</span><span lang="en">Robotic line</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="parcours">
+  <div class="wrap">
+    <div class="shead"><h2><span lang="fr">Parcours</span><span lang="en">Background</span></h2></div>
+    <div class="cols">
+      <div>
+        <h4><span lang="fr">Expériences professionnelles</span><span lang="en">Professional experience</span></h4>
+        <ul class="tl">
+          <li><div class="when">01.2026 – 02.2026</div><b><span lang="fr">Stagiaire opérateur</span><span lang="en">Production intern</span></b><div class="where">Forges de Courcelles, Nogent (52)</div><p lang="fr">Contrôle par magnétoscopie, calibrage, traitement thermique, décriquetage.</p><p lang="en">Magnetic particle inspection, sizing, heat treatment, defect grinding.</p></li>
+          <li><div class="when">08.2023 – 08.2024</div><b><span lang="fr">Opérateur injection plastique</span><span lang="en">Injection moulding operator</span></b><div class="where">CARBODY, Witry-lès-Reims (51)</div><p lang="fr">Production en injection plastique : conduite de presses à injecter et suivi des cycles, contrôle qualité visuel et dimensionnel (bavures, retassures, manques matière), tri des non-conformités et traçabilité de production.</p><p lang="en">Plastic injection moulding: operating injection presses and monitoring cycles, visual and dimensional quality checks (flash, sink marks, short shots), sorting non-conforming parts and production traceability.</p></li>
+          <li><div class="when">06.2022 – 07.2023</div><b><span lang="fr">Employé polyvalent</span><span lang="en">Multi-skilled employee</span></b><div class="where">Chanoine Frères Champagnes, Reims (51)</div></li>
+          <li><div class="when">07.2019 – 08.2019</div><b><span lang="fr">Usineur sur tour CN</span><span lang="en">CNC lathe machinist</span></b><div class="where">SMAO SARL, Semoutiers-Montsaon (52)</div><p lang="fr">Emploi de 2 mois en production sur tour à commande numérique.</p><p lang="en">2-month production role on a CNC lathe.</p></li>
+          <li><div class="when">03.2017</div><b><span lang="fr">Stage d’observation</span><span lang="en">Observation internship</span></b><div class="where">SMAO SARL</div><p lang="fr">Assistance au maître de stage en bureau d’études.</p><p lang="en">Assisted my supervisor in the engineering/design office.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span lang="fr">Formation</span><span lang="en">Education</span></h4>
+        <ul class="tl">
+          <li><div class="when">2025 – <span lang="fr">aujourd’hui</span><span lang="en">present</span></div><b><span lang="fr">Bachelor Ingénierie Industrielle</span><span lang="en">Bachelor’s in Industrial Engineering</span></b><div class="where">Arts et Métiers (ENSAM), Châlons-en-Champagne</div><img src="img/logo-ensam.png" alt="Arts et Métiers" style="width:128px;background:#fff;border-radius:4px;padding:6px;margin-top:12px"></li>
+          <li><div class="when">2020 – 2022</div><b><span lang="fr">DUT Génie Mécanique et Productique</span><span lang="en">DUT (2-yr degree) in Mechanical &amp; Production Engineering</span></b><div class="where">IUT de Reims</div></li>
+          <li><div class="when">2019 – 2020</div><b><span lang="fr">Baccalauréat STI2D, mention Bien</span><span lang="en">Technological Baccalaureate STI2D, with Honors</span></b><div class="where">Lycée Charles-de-Gaulle, Chaumont</div></li>
+          <li><div class="when">2016 – 2017</div><b><span lang="fr">Brevet des collèges, mention Assez bien</span><span lang="en">French National Diploma, with Honors</span></b><div class="where">Collège Camille Saint-Saëns, Chaumont</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="competences">
+  <div class="wrap">
+    <div class="shead"><h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2></div>
+    <div class="skills">
+      <div class="card"><h4><span lang="fr">Conception</span><span lang="en">Design</span></h4><ul>
+        <li>SolidWorks <i><span lang="fr">CAO</span><span lang="en">CAD</span></i></li>
+        <li>Fusion 360 <i><span lang="fr">CAO</span><span lang="en">CAD</span></i></li>
+        <li><span><span lang="fr">Simulation Fusion 360</span><span lang="en">Fusion 360 simulation</span></span><i><span lang="fr">Éléments finis</span><span lang="en">FEA</span></i></li>
+        <li><span><span lang="fr">Impression 3D</span><span lang="en">3D printing</span></span><i>FDM</i></li>
+        <li>Pack Office <i>Office</i></li>
+      </ul></div>
+      <div class="card"><h4><span lang="fr">Atelier et qualité</span><span lang="en">Shop floor and quality</span></h4><ul>
+        <li><span><span lang="fr">Usinage sur tour CN</span><span lang="en">CNC turning</span></span><i>SMAO</i></li>
+        <li><span><span lang="fr">Magnétoscopie (CND)</span><span lang="en">Magnetic particle testing (NDT)</span></span><i>COFREND 1</i></li>
+        <li><span><span lang="fr">Contrôle 3D / dureté Brinell</span><span lang="en">CMM / Brinell hardness</span></span><i>QC</i></li>
+        <li><span><span lang="fr">Traitement thermique</span><span lang="en">Heat treatment</span></span><i>FdC</i></li>
+        <li><span lang="fr">Injection plastique</span><span lang="en">Injection moulding</span></li>
+      </ul></div>
+      <div class="card"><h4><span lang="fr">Langues</span><span lang="en">Languages</span></h4>
+        <div class="lv"><span><span lang="fr">Français</span><span lang="en">French</span></span><i><span lang="fr">Langue maternelle</span><span lang="en">Native</span></i></div>
+        <div class="lv"><span><span lang="fr">Anglais</span><span lang="en">English</span></span><i>C1</i></div>
+        <div class="lv"><span><span lang="fr">Portugais</span><span lang="en">Portuguese</span></span><i></i></div>
+        <div class="lv"><span><span lang="fr">Espagnol</span><span lang="en">Spanish</span></span><i></i></div>
+        <p class="extra"><span lang="fr">Permis B et A2. Passionné de sport automobile et de moto.</span><span lang="en">Car and A2 motorcycle licence. Motorsports enthusiast.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p lang="fr">Je cherche un stage ou une expérience à l’international en ingénierie mécanique, en production ou en motorsport.</p>
+    <p lang="en">I’m looking for an internship or an international opportunity in mechanical engineering, manufacturing or motorsports.</p>
+    <a class="mail" href="mailto:mathis.jacome_ferreira@ensam.eu">mathis.jacome_ferreira@ensam.eu</a>
+    <div class="cta">
+      <a class="btn primary" href="mailto:mathis.jacome_ferreira@ensam.eu"><span lang="fr">M’écrire</span><span lang="en">Email me</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/mathis-jacome-ferreira-45a188207/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <button type="button" class="btn" id="copy"><span lang="fr">Copier l’adresse</span><span lang="en">Copy address</span></button>
+    </div>
+    <span class="out" id="out" role="status"></span>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Mathis Jacome Ferreira, Reims</span><a href="#top"><span lang="fr">Retour en haut</span><span lang="en">Back to top</span></a></div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image">
+  <div class="lb-top"><span id="lb-count"></span><button type="button" id="lb-close"><span lang="fr">Fermer</span><span lang="en">Close</span></button></div>
+  <div class="lb-img"><img id="lb-img" alt=""></div>
+  <div class="lb-bot"><button type="button" id="lb-prev"><span lang="fr">Précédente</span><span lang="en">Previous</span></button><span id="lb-cap"></span><button type="button" id="lb-next"><span lang="fr">Suivante</span><span lang="en">Next</span></button></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const root = document.documentElement;
+
+/* langue */
+const btns = document.querySelectorAll(".lang button");
+function setLang(l){
+  root.dataset.lang = l; root.lang = l;
+  btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === l)));
+  try { localStorage.setItem("mjf-lang", l); } catch(e){}
+}
+btns.forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
+let initial = (navigator.language||"fr").toLowerCase().startsWith("fr") ? "fr" : "en";
+try { initial = localStorage.getItem("mjf-lang") || initial; } catch(e){}
+setLang(initial);
+
+/* projets : un à la fois */
+const tabs = [...document.querySelectorAll(".ptab")];
+const projs = [...document.querySelectorAll(".proj")];
+const ids = projs.map(p => p.id);
+const prevB = document.getElementById("pprev"), nextB = document.getElementById("pnext");
+let cur = 0;
+function nameOf(i){ return tabs[i].querySelector(".nm").innerHTML; }
+function openP(i, scroll){
+  cur = i;
+  projs.forEach((p,k) => { p.hidden = k !== i; });
+  tabs.forEach((t,k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+  prevB.hidden = i === 0; nextB.hidden = i === projs.length - 1;
+  if (i > 0) prevB.querySelector(".lbl").innerHTML = nameOf(i-1);
+  if (i < projs.length - 1) nextB.querySelector(".lbl").innerHTML = nameOf(i+1);
+  projs[i].querySelectorAll("video").forEach(v => { const p = v.play(); if (p && p.catch) p.catch(()=>{}); });
+  projs.forEach((p,k) => { if (k !== i) p.querySelectorAll("video").forEach(v => v.pause()); });
+  if (scroll) document.getElementById("projets").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+tabs.forEach((t,i) => t.addEventListener("click", () => openP(i, false)));
+tabs.forEach((t,i) => t.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft"){
+    e.preventDefault();
+    const j = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+    openP(j, false); tabs[j].focus();
+  }
+}));
+prevB.addEventListener("click", () => openP(cur - 1, true));
+nextB.addEventListener("click", () => openP(cur + 1, true));
+const h = location.hash.slice(1);
+openP(ids.includes(h) ? ids.indexOf(h) : 0, false);
+
+/* visionneuse (par projet / section) */
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img");
+let items = [], idx = 0, back = null;
+const cap = el => el.dataset["cap" + (root.dataset.lang === "en" ? "En" : "Fr")] || "";
+function show(){ const el = items[idx]; lbImg.src = el.querySelector("img").src; lbImg.alt = cap(el); document.getElementById("lb-cap").textContent = cap(el); document.getElementById("lb-count").textContent = (idx+1) + " / " + items.length; }
+document.querySelectorAll("[data-lb]").forEach(el => {
+  el.setAttribute("tabindex","0"); el.setAttribute("role","button");
+  el.addEventListener("click", () => {
+    items = [...el.closest(".proj, section").querySelectorAll("[data-lb]")];
+    idx = items.indexOf(el); back = el; lb.hidden = false; show();
+    document.getElementById("lb-close").focus();
+  });
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); el.click(); } });
+});
+function close(){ lb.hidden = true; if (back) back.focus({preventScroll:true}); }
+document.getElementById("lb-close").addEventListener("click", close);
+document.getElementById("lb-prev").addEventListener("click", () => { idx = (idx - 1 + items.length) % items.length; show(); });
+document.getElementById("lb-next").addEventListener("click", () => { idx = (idx + 1) % items.length; show(); });
+lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-img")) close(); });
+document.addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") document.getElementById("lb-prev").click(); if (e.key === "ArrowRight") document.getElementById("lb-next").click(); });
+
+/* copier l'adresse */
+document.getElementById("copy").addEventListener("click", async () => {
+  const out = document.getElementById("out"), en = root.dataset.lang === "en";
+  try { await navigator.clipboard.writeText("mathis.jacome_ferreira@ensam.eu"); out.textContent = en ? "Address copied" : "Adresse copiée"; }
+  catch(e){ out.textContent = en ? "Copy is blocked here: select the address above" : "Copie bloquée ici : sélectionnez l’adresse ci-dessus"; }
+});
+})();
+</script>
+</body>
+</html>
